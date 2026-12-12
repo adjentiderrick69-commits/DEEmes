@@ -11,7 +11,7 @@ if (defined('DEE_BOOTSTRAPPED')) {
 define('DEE_BOOTSTRAPPED', true);
 
 require_once __DIR__ . '/config/env.php';
-
+require_once __DIR__ . '/Config/Database.php';
 $rootDir = dirname(__DIR__);
 loadEnvFile($rootDir . DIRECTORY_SEPARATOR . '.env');
 
