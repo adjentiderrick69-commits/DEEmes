@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="50" fill="#34D399" opacity="0.2"/>
+  <g transform-origin="60 65">
+    <animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="1.4s" repeatCount="indefinite"/>
+    <text x="60" y="76" font-size="56" text-anchor="middle">👍</text>
+  </g>
+  <text x="60" y="108" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="#10B981" text-anchor="middle">NICE!</text>
+</svg>

@@ -1,0 +1,29 @@
+# DEE MESSAGING - Apache Security & Routing Configuration
+Options -Indexes -MultiViews
+
+# Protect sensitive directories and dotfiles
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.env|^\.git|composer\.(json|lock)|schema\.sql|seed\.sql">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to private backend folders
+    RewriteRule ^(app|database|storage|cron|websocket|install)/ - [F,L]
+
+    # Clean API routing: /api/<route> -> /api/index.php?route=/<route>
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^api/(.+)$ api/index.php?route=/$1 [QSA,L]
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(self), microphone=(self), display-capture=(self)"
+</IfModule>

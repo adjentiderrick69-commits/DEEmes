@@ -1,0 +1,60 @@
+# ==============================================================================
+# DEE MESSAGING - Environment Configuration
+# Copy this file to .env and fill in your real credentials.
+# NEVER commit .env to version control.
+# ==============================================================================
+
+APP_NAME="DEE MESSAGING"
+APP_ENV=production
+APP_DEBUG=false
+# Base URL without trailing slash (e.g., https://chat.yourdomain.com or http://localhost:8000)
+APP_URL=http://localhost/DEEmes
+# Optional sub-path if hosted in a subdirectory (e.g., /DEEmes). Leave empty for root.
+APP_BASE_PATH=/DEEmes
+APP_TIMEZONE=UTC
+# Generate a random 64-char hex key via: php -r "echo bin2hex(random_bytes(32));"
+APP_KEY=CHANGE_ME_TO_A_64_CHAR_RANDOM_HEX_STRING
+
+# Database (MySQL 8.0+ / MariaDB 10.4+)
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=dee_messaging
+DB_USER=root
+DB_PASS=
+DB_CHARSET=utf8mb4
+
+# Google OAuth 2.0 / Google Identity Services
+# Create credentials at https://console.cloud.google.com/apis/credentials
+# Authorized redirect URI: ${APP_URL}/auth/google-callback.php
+# Authorized JavaScript origin: ${APP_URL}
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google-callback.php
+
+# WebSocket Server
+WS_HOST=0.0.0.0
+WS_PORT=8080
+# Public WebSocket URL used by browsers (use wss://your-domain/ws in production behind reverse proxy)
+WS_PUBLIC_URL=ws://localhost:8080
+# Internal IPC bridge for PHP API -> WebSocket real-time broadcasts (bind localhost only)
+WS_IPC_HOST=127.0.0.1
+WS_IPC_PORT=8081
+WS_IPC_SECRET=CHANGE_ME_TO_A_RANDOM_IPC_SECRET
+
+# WebRTC STUN / TURN Configuration (JSON array of RTCIceServer objects)
+# Add your coturn / metered / twilio TURN server for NAT traversal across networks
+WEBRTC_ICE_SERVERS='[{"urls":["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}]'
+
+# Message Retention (Default: 72 hours = 3 days; also configurable in Admin Dashboard)
+MESSAGE_RETENTION_HOURS=72
+
+# File Upload Limits (bytes)
+MAX_IMAGE_SIZE=10485760
+MAX_VIDEO_SIZE=52428800
+MAX_FILE_SIZE=26214400
+MAX_VOICE_SIZE=15728640
+MAX_AVATAR_SIZE=5242880
+
+# Session Security
+SESSION_LIFETIME=604800
+SESSION_SECURE=false

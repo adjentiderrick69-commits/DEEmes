@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="deeBg" x1="8" y1="6" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="48%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="deeGloss" x1="20" y1="10" x2="90" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="deePulse" x1="30" y1="30" x2="92" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <filter id="deeShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E3A8A" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <!-- Liquid Glass Squircle -->
+  <rect x="6" y="6" width="108" height="108" rx="30" fill="url(#deeBg)"/>
+  <rect x="7" y="7" width="106" height="106" rx="29" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Top Specular Glass Reflection -->
+  <path d="M26 14 H94 C101 14 106 19 106 26 V42 C82 54 44 58 14 48 V26 C14 19 19 14 26 14 Z" fill="url(#deeGloss)"/>
+  <!-- Original DEE D-Bubble Monogram -->
+  <g filter="url(#deeShadow)">
+    <path d="M35 33 C35 30.2 37.2 28 40 28 H59 C76.5 28 89 40.2 89 57.5 C89 74.8 76.5 87 59 87 H48 L35 95 C33.4 96 31.5 94.7 31.8 92.8 L34.8 81.5 C34.9 80.7 35 79.8 35 79 V33 Z" fill="url(#deePulse)"/>
+    <!-- Inner Acoustic/Message Wave Cutout forming a stylized D -->
+    <path d="M47 42 H58.5 C68.2 42 75 48.7 75 57.5 C75 66.3 68.2 73 58.5 73 H47 V42 Z" fill="url(#deeBg)"/>
+    <!-- Three floating liquid signal dots -->
+    <circle cx="53.5" cy="57.5" r="3.4" fill="#FFFFFF"/>
+    <circle cx="62" cy="57.5" r="3.4" fill="#BAE6FD"/>
+    <circle cx="69.5" cy="57.5" r="2.6" fill="#DDD6FE"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="50" fill="#38BDF8" opacity="0.2"/>
+  <g transform-origin="60 60">
+    <animateTransform attributeName="transform" type="scale" values="0.94;1.14;0.94" dur="1.6s" repeatCount="indefinite"/>
+    <text x="60" y="76" font-size="56" text-anchor="middle">✨</text>
+  </g>
+  <text x="60" y="108" font-family="-apple-system,sans-serif" font-size="13" font-weight="800" fill="#38BDF8" text-anchor="middle">MAGIC</text>
+</svg>

@@ -1,0 +1,15 @@
+.env
+storage/uploads/messages/*
+storage/uploads/voice/*
+storage/uploads/avatars/*
+storage/logs/*.log
+storage/cache/*.json
+!storage/uploads/messages/.gitkeep
+!storage/uploads/voice/.gitkeep
+!storage/uploads/avatars/.gitkeep
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
+vendor/
+node_modules/
+.DS_Store
+Thumbs.db

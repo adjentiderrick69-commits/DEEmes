@@ -1,0 +1,355 @@
+/* ============================================================================
+ * DEE MESSAGING - Administrator Dashboard Liquid Glass Styles
+ * ============================================================================ */
+
+.admin-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100dvh;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1760px;
+  margin: 0 auto;
+}
+
+.admin-nav {
+  border-radius: var(--radius-lg);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: calc(100dvh - 32px);
+  position: sticky;
+  top: 16px;
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.admin-nav-btn:hover {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+}
+.admin-nav-btn.active {
+  background: var(--glass-active);
+  color: var(--text-primary);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.admin-topbar {
+  border-radius: var(--radius-lg);
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+}
+.stat-card {
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.admin-card {
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.glass-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.glass-table th,
+.glass-table td {
+  text-align: left;
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--divider);
+  vertical-align: middle;
+}
+.glass-table th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.glass-table tr:hover td {
+  background: var(--glass-hover);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.status-pill.active, .status-pill.resolved, .status-pill.action_taken {
+  background: rgba(48, 209, 88, 0.18);
+  color: var(--accent-green);
+}
+.status-pill.suspended, .status-pill.pending {
+  background: rgba(255, 159, 10, 0.2);
+  color: var(--accent-orange);
+}
+.status-pill.banned, .status-pill.revoked {
+  background: rgba(255, 69, 58, 0.2);
+  color: var(--accent-red);
+}
+.status-pill.dismissed, .status-pill.reviewed, .status-pill.inactive {
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text-secondary);
+}
+
+/* ============================================================================
+ * Device Locations, Country Activity Map & Pagination
+ * ============================================================================ */
+.location-notice {
+  border-radius: var(--radius-lg);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.locations-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.location-map-canvas {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1;
+}
+
+/* Subtle dark-mode map integration keeping OpenStreetMap tiles crisp and legible */
+[data-theme="dark"] .location-map-canvas .leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.08) saturate(0.85);
+}
+.location-map-canvas .leaflet-popup-content-wrapper {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+}
+.location-map-canvas .leaflet-popup-tip {
+  background: var(--glass-bg-strong);
+}
+.location-map-canvas .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: rgba(226, 232, 240, 0.85) !important;
+  font-size: 0.7rem !important;
+  border-top-left-radius: 8px;
+}
+.location-map-canvas .leaflet-control-attribution a {
+  color: var(--accent-cyan) !important;
+}
+
+.country-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.country-summary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.16s var(--ease-spring);
+}
+.country-summary-item:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: var(--glass-hover);
+  transform: translateY(-1px);
+}
+.country-summary-item.selected {
+  border-color: var(--accent-blue);
+  background: var(--glass-active);
+}
+.country-code-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: rgba(10, 132, 255, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.loc-filters-bar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.8fr) repeat(4, minmax(130px, 1fr)) auto auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.loc-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.multi-session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(255, 159, 10, 0.2);
+  border: 1px solid rgba(255, 159, 10, 0.4);
+  color: var(--accent-orange);
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.active-session-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.active-session-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 1200px) {
+  .locations-visual-grid {
+    grid-template-columns: 1fr;
+  }
+  .loc-filters-bar {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+  .admin-nav {
+    height: auto;
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+  }
+  .location-notice {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .location-map-canvas {
+    height: 290px;
+  }
+}
